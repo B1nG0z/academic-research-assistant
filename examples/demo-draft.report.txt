@@ -1,0 +1,19 @@
+稿件扫描：examples\demo-draft.md
+规模：23 行 / 约 403 字（中文 402 字，英文 1 词）
+检测到的章节：abstract, introduction, methods, results, discussion, conclusion
+
+【高风险】2 项
+- (missing_section | 全文) 未检测到章节：references（参考文献）
+- (placeholder | 第 3 行) 1 处占位符未清理（首处见第 3 行）
+
+【中风险】5 项
+- (uncited_claim | 第 7 行) 文献型论断缺少引用标记：已有研究表明数字化转型能够提升企业竞争力
+- (causal_overclaim | 第 7 行) 出现因果措辞但未见实验/对照/因果识别设计线索，需改为相关表述或补充设计依据：因此可以证明数字化投入导致创新绩效提升
+- (uncited_claim | 第 15 行) 文献型论断缺少引用标记：回归结果显示，数字化投入的系数显著为正，说明数字化投入越高，企业创新绩效越好
+- (significance_without_stats | 全文) 正文出现显著性措辞但未见 p 值、置信区间或效应量等统计证据
+- (missing_limitations | 全文) 全文未检测到局限性讨论
+
+【低风险】1 项
+- (missing_future_research | 全文) 全文未检测到未来研究方向或展望
+
+提示：以上为启发式线索，需人工复核后再决定是否修改；扫描不构成查重或审稿结论。

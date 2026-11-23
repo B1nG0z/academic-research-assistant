@@ -1,0 +1,20 @@
+# 本地安装元数据（客户端写入，与技能内容无关）
+_user_meta.json
+
+# Python 字节码缓存
+__pycache__/
+*.py[cod]
+
+# 扫描报告与临时产物
+*.report.json
+.tmp/
+
+# 系统垃圾文件
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# 编辑器
+.vscode/
+.idea/
+*.swp

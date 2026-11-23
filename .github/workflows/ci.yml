@@ -1,0 +1,38 @@
+name: tests
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.10", "3.11", "3.12", "3.13"]
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: 设置 Python ${{ matrix.python-version }}
+        uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+
+      - name: 单元测试
+        run: python -m unittest discover -s scripts -p "test_*.py" -v
+
+      - name: 示例稿件应报出高风险项（退出码 1）
+        run: |
+          set +e
+          python scripts/draft_lint.py examples/demo-draft.md > /dev/null
+          code=$?
+          set -e
+          echo "exit code = $code"
+          test "$code" -eq 1
+
+      - name: 修改后稿件应通过（退出码 0）
+        run: python scripts/draft_lint.py examples/after-revision.md
