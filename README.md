@@ -30,6 +30,7 @@ Research Question → Hypothesis → Method → Data → Result → Discussion �
 | M8 润色 | 润色这段 / 降重 / 改得更学术 | 原文 / 修改后 / 修改理由 三列对照 |
 | M9 审稿 | 帮我审一遍 / 能投吗 / 审稿意见怎么回 | 十五维度评审报告 + 优先级清单 + 逐条回复 |
 | M10 逻辑检查 | 有没有漏洞 / 结论站得住吗 | 逻辑链映射表 + 漏洞清单（分级）+ 改进方案 |
+| M11 Word 排版与导出 | Word 排版 / 转成 docx / 三线表 / 公式编号 / 学位论文格式 | 对应载体 Word 规范参数 + 一键导出规范 `.docx` |
 
 路由规则、每个模式的输入要求与输出契约见 `references/modes.md`。
 
@@ -123,6 +124,7 @@ academic-research-assistant/
 │   ├── writing.md                摘要/引言/结论/讨论写法、段落改进协议、学术英语、去 AI 味
 │   ├── review.md                 15 维度评审表、逻辑链检查、缺陷清单、审稿回复模板
 │   ├── integrity.md              诚信边界、标注约定、引用格式、可复现性、AI 使用声明
+│   ├── word-formatting.md        工科论文 Word 排版规范（学位论文/核心期刊/IEEE/Elsevier）
 │   └── prompt-library.md         30 条中英双语指令模板 + 指令链组合
 ├── assets/
 │   ├── experiment-plan.md        实验设计方案模板（15 要素）
@@ -134,7 +136,9 @@ academic-research-assistant/
 │   └── after-revision.md         按报告修改后的版本（复扫无高风险项）
 ├── scripts/
 │   ├── draft_lint.py             稿件结构与风险扫描
-│   └── test_draft_lint.py        12 项单元测试
+│   ├── test_draft_lint.py        13 项单元测试
+│   ├── md_to_docx.py             Markdown 一键导出工科规范 Word (.docx)
+│   └── test_md_to_docx.py        Word 导出与三线表/公式/分节单元测试
 └── .github/workflows/ci.yml      多版本 Python 跑测试
 ```
 

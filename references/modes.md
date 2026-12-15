@@ -129,8 +129,8 @@
 
 流程：
 
-1. 确认目标期刊的格式与限制：字数、结构、引用格式、是否需要 Highlights/Graphical Abstract。
-2. 按 `writing.md` 对应结构生成：摘要（背景/目标/方法/发现/意义）、引言（背景→现状→不足→Gap→RQ→意义→贡献→结构）、结论（回答 RQ→主要发现→贡献→意义→局限→展望）、讨论大纲（Finding→Interpretation→Literature→Contribution→Limitation）。
+1. 确认目标期刊的格式与限制：字数、结构、引用格式、是否需要 Highlights（3–5 条、每条 `≤ 85` 字符含空格）/ Graphical Abstract（`1328×531 px`、`≥ 300 dpi`）。
+2. 按 `writing.md` 对应结构生成：摘要（背景/目标/方法/发现/意义，工科优先使用四要素量化结构）、引言（背景→现状→不足→Gap→RQ→意义→贡献→结构）、结论（回答 RQ→主要发现→贡献→意义→局限→展望）、讨论大纲（Finding→Interpretation→Literature→Contribution→Limitation）。若是工科/CS 论文，系统模型、算法伪代码、消融实验与复杂度分析对照 `design-and-analysis.md` §7。
 3. 标题给 4 类候选（学术型、简洁型、问题导向型、方法导向型）；关键词 5–8 个，基于主题+对象+方法+核心发现，使用领域标准术语。
 4. 只使用用户提供的材料与已核验事实，不新增未出现的实验事实。
 
@@ -196,3 +196,22 @@
 输出契约：映射检查表 + 漏洞清单（分级）+ 改进方案。
 
 完成标准：每条漏洞都有稿件证据与修改动作；不把写作问题与设计问题混为一谈。
+
+---
+
+## M11 Word 排版与导出模式
+
+触发：Word 排版、转成 docx、工科论文格式、三线表怎么弄、公式右对齐编号、页眉页脚分节、IEEE Word 模板、学位论文格式。
+
+必要输入：目标载体（中文工科学位论文 / 中文核心期刊 / IEEE / Elsevier-Springer）；待排版或导出的 Markdown/文本稿件（可选）；学校或期刊的特殊微调要求（可选）。
+
+流程：
+
+1. 确定排版档位：`zh-thesis`（中文工科学位论文）、`zh-journal`（中文工科核心期刊）、`ieee`（IEEE 双栏）、`elsevier`（Elsevier/Springer 审稿单栏）。
+2. 读取 `references/word-formatting.md`，检查纸张/页边距、分节与罗马/阿拉伯页码、中英混排字体（宋体/黑体 + Times New Roman）、三线表、公式编号（OMML/MathType + 三列无边框表或制表位）及交叉引用规范。
+3. 若用户提供 `.md` 稿件，调用 `python scripts/md_to_docx.py <稿件.md> --profile <档位> --out <输出.docx>` 生成初始规范 Word 文档；若含复杂 LaTeX 公式与 `.bib`，给出 Pandoc + `--reference-doc` 方案。
+4. 交付后提示 Word 中需人工复核的终稿动作：`Ctrl+A` 后按 `F9` 更新全部域、检查跨页续表表头重复与图分辨率（`≥ 300 dpi`）。
+
+输出契约：对应档位的 Word 排版参数清单 / 操作步骤，或已生成的可编辑 `.docx` 文件路径与复核清单。
+
+完成标准：中英字体、行距、三线表边框、公式编号对齐与分节页码规范全部对齐目标载体；不捏造高校或期刊的未核验硬性规定。

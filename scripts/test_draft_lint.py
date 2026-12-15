@@ -136,6 +136,23 @@ class SectionDetectionTest(unittest.TestCase):
         for name in ("abstract", "introduction", "literature", "methods", "results", "discussion", "conclusion", "references"):
             self.assertIn(name, sections, f"英文序号标题未识别：{name}")
 
+    def test_engineering_headings_and_ablation_design_are_recognized(self):
+        draft = (
+            "## 摘要\n本文针对轨迹跟踪误差提出改进控制方法，在基准测试中 RMSE 降低 32%。\n"
+            "## 1 引言\n研究问题为如何在强扰动下保持稳定。\n"
+            "## 2 系统设计与算法设计\n提出自适应滑模控制律，并给出消融与基线对比实验。\n"
+            "## 3 仿真实验与性能评估\n结果表明该策略使得稳态误差降低，耗时 2.1 ms。\n"
+            "## 4 讨论\n与已有研究对比。\n"
+            "## 5 结论\n局限在于未做实机飞行测试，未来研究将开展硬件在环验证。\n"
+            "## 参考文献\n[1] 张三. 控制方法[J]. 自动化学报, 2023, 49(1): 1-10.\n"
+        )
+        sections = detect_sections(draft.splitlines())
+        self.assertIn("methods", sections)
+        self.assertIn("results", sections)
+        result = lint(draft)
+        codes = {f["code"] for f in result["findings"]}
+        self.assertNotIn("causal_overclaim", codes)
+
 
 if __name__ == "__main__":
     unittest.main(verbosity=2)

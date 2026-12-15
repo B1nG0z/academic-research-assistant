@@ -40,15 +40,36 @@ SECTION_KEYWORDS = {
         "methodology",
         "materials and methods",
         "data and methods",
+        "proposed method",
+        "system model",
+        "problem formulation",
+        "architecture",
+        "algorithm",
         "研究方法",
         "实验方法",
         "研究设计",
         "实验设计",
         "材料与方法",
         "材料和方法",
+        "系统设计",
+        "系统架构",
+        "算法设计",
+        "问题建模",
         "方法",
     ],
-    "results": ["results", "结果", "实验结果"],
+    "results": [
+        "results",
+        "evaluation",
+        "experiments",
+        "experimental results",
+        "ablation study",
+        "结果",
+        "实验结果",
+        "实验与分析",
+        "仿真实验",
+        "消融实验",
+        "性能评估",
+    ],
     "discussion": ["discussion", "讨论"],
     "conclusion": ["conclusion", "conclusions", "结论", "结语", "总结与展望", "总结"],
     "references": ["references", "bibliography", "参考文献"],
@@ -84,8 +105,10 @@ CAUSAL_WORDS = re.compile(
 )
 DESIGN_EVIDENCE = re.compile(
     r"随机|对照|实验组|对照组|试验组|因果识别|双重差分|断点回归|工具变量"
+    r"|消融|基线|仿真|基准测试|对比实验"
     r"|randomi[sz]ed|controlled\s+trial|control\s+group|experimental\s+group"
-    r"|instrumental\s+variable|difference[- ]in[- ]differences",
+    r"|instrumental\s+variable|difference[- ]in[- ]differences"
+    r"|ablation|baseline|benchmark|simulation|hardware[- ]in[- ]the[- ]loop",
     re.IGNORECASE,
 )
 

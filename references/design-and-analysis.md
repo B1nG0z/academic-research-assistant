@@ -104,3 +104,22 @@
 与文献比较时按三类处理：一致（增强可信度）、不一致（分析样本、测量、情境、时间、方法差异）、部分一致（说明条件依赖）。
 
 意义论证顺序：理论意义 → 实践/工程意义 → 应用价值 → 潜在影响 → 后续研究价值。避免把潜在应用写成已实现价值。
+
+---
+
+## 7. 工科与计算机论文专项规范（Engineering & CS Blueprint）
+
+工科与计算机论文（系统构建、算法设计、控制仿真、硬件/嵌入式实验）不能套用纯社科假设检验模板，必须覆盖以下工程化要素：
+
+1. **问题建模与符号表（Problem Formulation & Notation）**：在公式前集中定义集合、矩阵、参数与符号表；明确系统模型、约束条件与显式假设（如时延上界、噪声分布、有界扰动）。
+2. **方法与理论保证（Method & Theoretical Guarantees）**：
+   - 给出平台无关的编号伪代码（Algorithm 1）。
+   - 涉及控制/优化/半实物仿真（HIL）时，说明稳定性或误差界（如 Lyapunov 函数 $\Delta V \le -\alpha\|x\|^2$、离散化/通信时延/量化误差分解）。
+   - 报告**时间/空间复杂度**（Big-O、FLOPs、端到端推理/控制延迟、内存占用）；硬件/FPGA 论文需报告 LUT、FF、DSP、定点/浮点位宽与总线吞吐。
+3. **公平实验设置（Fair Setup）**：完整写明 CPU/GPU/控制器型号、OS、框架版本（如 PyTorch 2.x、CUDA、dSPACE/Typhoon 步长）、随机种子数与与近 1–3 年 SOTA 基线的统一超参预算；三线表中**最优值加粗、次优值加下划线**，并报 `mean ± std`。
+4. **三大核心分析实验**：
+   - **消融实验（Ablation Study）**：`Baseline → +Module A → +Module A+B → Ours` 控制变量对比，并从机理解释为何去掉某模块性能下降。
+   - **参数敏感性分析（Sensitivity Analysis）**：扫描关键超参（$\lambda$、窗口大小、信噪比 SNR），用折线图或热力图给出稳定工作区间。
+   - **失败案例与误差分析（Failure Case & Error Analysis）**：分析边界条件、分布偏移或失效场景，不隐瞒弱项。
+5. **工程实际显著性 vs 统计显著性**：在大样本基准测试（如数百万行代码/日志）中，极小差异也可能出现 `p < 0.001`；必须同时报告**实际工程收益**（如 Cliff's delta、% 加速比、精度-延迟/能耗 Pareto 权衡）。
+6. **效度威胁与可复现清单（Threats to Validity & Reproducibility）**：按 **构念效度（Construct）、内部效度（Internal）、外部效度（External）、信度（Reliability）** 分段陈述；对照 ACM Artifact / NeurIPS 清单写明代码、数据、依赖环境与复现脚本。

@@ -29,6 +29,7 @@ description: "科研论文全流程助手：选题与找研究空白、文献综
 | M8 润色改写模式 | 改进段落、改写句子、降重、学术英语提升 | `references/modes.md` §M8、`references/writing.md` §3–§5 |
 | M9 审稿模式 | 模拟同行评审、章节质量体检、回复审稿意见 | `references/modes.md` §M9、`references/review.md`、`assets/peer-review-report.md` |
 | M10 逻辑与缺陷检查模式 | 论文逻辑链检查、方法论缺陷、逻辑漏洞、RQ–结论一致性 | `references/modes.md` §M10、`references/review.md` §2–§4 |
+| M11 Word 排版与导出模式 | 工科论文 Word 格式规范、三线表/公式编号/页眉页码设置、Markdown 导出 `.docx` | `references/modes.md` §M11、`references/word-formatting.md` |
 
 用户未指定模式时自行判断；跨阶段任务按「先定位阶段，再按顺序推进」处理，不要跳步。
 
@@ -98,8 +99,10 @@ description: "科研论文全流程助手：选题与找研究空白、文献综
 - `references/design-and-analysis.md`：方法选择决策表、实验设计要素、统计检验选择、数据清洗、图表规范、结果解读分层。
 - `references/writing.md`：摘要/引言/结论/讨论/标题/关键词写作法、段落改进协议、句子改写策略、学术英语与去 AI 味规范。
 - `references/review.md`：15 维度评审表、逻辑链检查、方法论缺陷清单、审稿报告与审稿回复模板。
-- `references/integrity.md`：学术诚信边界、待验证标注约定、APA/IEEE/GB-T 7714 引用示例、可复现性与 AI 使用声明。
+- `references/integrity.md`：学术诚信边界、待验证标注约定、APA/IEEE/GB-T 7714（含标准/专利/软件）引用示例、可复现性与 AI 使用声明。
+- `references/word-formatting.md`：工科论文 Word（`.docx`）排版规范（中文学位论文/核心期刊、IEEE、Elsevier/Springer、三线表、公式编号、分节页码与导出指南）。
 - `assets/experiment-plan.md`：实验设计方案模板。
 - `assets/literature-matrix.md`：文献对比矩阵与综述大纲模板。
 - `assets/peer-review-report.md`：同行评审报告模板。
 - `scripts/draft_lint.py`：稿件结构与风险扫描脚本。
+- `scripts/md_to_docx.py`：Markdown 一键导出工科规范 Word（`.docx`）脚本。
